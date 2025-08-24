@@ -1,24 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+﻿import React from "react";
+import { ChakraProvider, Box, Heading } from "@chakra-ui/react";
+import { NotificationProvider } from "./NotificationContext";
+import NotificationList from "./components/NotificationList";
+import ControlButtons from "./components/ControlButtons";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ChakraProvider>
+      <NotificationProvider>
+        <Box maxW="600px" mx="auto" mt="4">
+          <Heading mb="4">Real-Time Notification Panel</Heading>
+          <ControlButtons />
+          <NotificationList />
+        </Box>
+      </NotificationProvider>
+    </ChakraProvider>
   );
 }
 
